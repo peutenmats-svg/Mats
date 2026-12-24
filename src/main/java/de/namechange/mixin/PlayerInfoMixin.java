@@ -3,7 +3,7 @@ package de.namechange.mixin;
 import com.mojang.authlib.GameProfile;
 import de.namechange.NameChangeClient;
 import net.minecraft.client.multiplayer.PlayerInfo;
-import net.minecraft.client.resources.PlayerSkin;
+import net.minecraft.world.entity.player.PlayerSkin;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -18,7 +18,7 @@ public class PlayerInfoMixin {
 
     @Inject(method = "getSkin", at = @At("HEAD"), cancellable = true)
     private void namechange$skin(CallbackInfoReturnable<PlayerSkin> cir) {
-        PlayerSkin skin = NameChangeClient.SKINS.get(profile.getId());
+        PlayerSkin skin = NameChangeClient.SKINS.get(profile.id());
         if (skin != null) cir.setReturnValue(skin);
     }
 }

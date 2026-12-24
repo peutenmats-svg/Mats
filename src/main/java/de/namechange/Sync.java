@@ -6,12 +6,12 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 /** Leerer Text bedeutet: nicht geaendert. */
 public record Sync(UUID player, String name, String skin) implements CustomPacketPayload {
     public static final Type<Sync> TYPE =
-            new Type<>(ResourceLocation.fromNamespaceAndPath("namechange", "sync"));
+            new Type<>(Identifier.fromNamespaceAndPath("namechange", "sync"));
     public static final StreamCodec<RegistryFriendlyByteBuf, Sync> CODEC = StreamCodec.composite(
             UUIDUtil.STREAM_CODEC, Sync::player,
             ByteBufCodecs.stringUtf8(16), Sync::name,

@@ -16,7 +16,7 @@ import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallba
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.resources.PlayerSkin;
+import net.minecraft.world.entity.player.PlayerSkin;
 import net.minecraft.network.chat.Component;
 import static net.fabricmc.fabric.api.client.command.v2.ClientCommandManager.argument;
 import static net.fabricmc.fabric.api.client.command.v2.ClientCommandManager.literal;
@@ -92,11 +92,11 @@ public class NameChangeClient implements ClientModInitializer {
                             .getAsJsonObject().get("id").getAsString();
                     UUID uuid = UUID.fromString(hex.replaceFirst(
                             "(.{8})(.{4})(.{4})(.{4})(.{12})", "$1-$2-$3-$4-$5"));
-                    ProfileResult result = mc.getMinecraftSessionService().fetchProfile(uuid, true);
+                    ProfileResult result = mc.services().sessionService().fetchProfile(uuid, true);
                     return result.profile();
                 })
                 .thenCompose(profile -> CompletableFuture
-                        .supplyAsync(() -> mc.getSkinManager().getOrLoad(profile), mc)
+                        .supplyAsync(() -> mc.getSkinManager().get(profile), mc)
                         .thenCompose(future -> future))
                 .whenComplete((loaded, error) -> mc.execute(() -> {
                     // Inzwischen wurde ein anderer Skin gewaehlt
@@ -105,7 +105,7 @@ public class NameChangeClient implements ClientModInitializer {
                         SKIN_NAMES.remove(id);
                         say("Skin von " + skinName + " konnte nicht geladen werden.");
                     } else {
-                        SKINS.put(id, loaded);
+                        loaded.ifPresent(s -> SKINS.put(id, s));
                     }
                 }));
     }

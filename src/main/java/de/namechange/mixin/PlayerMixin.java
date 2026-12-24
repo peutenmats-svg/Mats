@@ -15,6 +15,6 @@ public class PlayerMixin {
     private void namechange$name(CallbackInfoReturnable<Component> cir) {
         Player self = (Player) (Object) this;
         String name = NameChangeClient.NAMES.get(self.getUUID());
-        if (name != null && self.level().isClientSide) cir.setReturnValue(Component.literal(name));
+        if (name != null && self.level().isClientSide()) cir.setReturnValue(Component.literal(name));
     }
 }

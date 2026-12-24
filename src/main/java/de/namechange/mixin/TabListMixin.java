@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public class TabListMixin {
     @Inject(method = "getNameForDisplay", at = @At("HEAD"), cancellable = true)
     private void namechange$tab(PlayerInfo info, CallbackInfoReturnable<Component> cir) {
-        String name = NameChangeClient.NAMES.get(info.getProfile().getId());
+        String name = NameChangeClient.NAMES.get(info.getProfile().id());
         if (name != null) cir.setReturnValue(Component.literal(name));
     }
 }

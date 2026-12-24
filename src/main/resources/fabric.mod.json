@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "namechange",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "name": "Name & Skin Change",
   "environment": "*",
   "entrypoints": {
@@ -9,5 +9,5 @@
     "client": ["de.namechange.NameChangeClient"]
   },
   "mixins": ["namechange.mixins.json"],
-  "depends": { "minecraft": ">=1.21 <=1.21.1", "fabricloader": ">=0.16.0", "fabric-api": "*" }
+  "depends": { "minecraft": "1.21.11", "fabricloader": ">=0.17.0", "fabric-api": "*" }
 }
